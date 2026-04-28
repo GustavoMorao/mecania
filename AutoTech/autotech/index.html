@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTech – Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Layout dividido: imagem à esquerda, formulário à direita -->
+  <div class="split-layout">
+
+    <!-- ========== PAINEL ESQUERDO: Imagem + textos ========== -->
+    <aside class="panel-left">
+      <!-- Imagem de fundo (substitua pelo caminho real) -->
+      <img class="bg" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80" alt="Carro esportivo" />
+      <!-- Overlay escuro sobre a imagem -->
+      <div class="overlay"></div>
+
+      <!-- Logo no canto superior esquerdo -->
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <!-- Ícone de engrenagem SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">auto<span>tech</span></span>
+          <span class="logo-sub">O aplicativo do seu carro!</span>
+        </div>
+      </a>
+
+      <!-- Texto no rodapé do painel -->
+      <div class="panel-content">
+        <h2 class="panel-tagline">
+          Acompanhe seu<br>
+          <em>veículo em</em><br>
+          tempo real
+        </h2>
+        <p class="panel-desc">Gestão completa da manutenção do seu carro, de forma simples e eficiente.</p>
+      </div>
+    </aside>
+
+    <!-- ========== PAINEL DIREITO: Formulário de login ========== -->
+    <main class="panel-right">
+      <div class="form-card">
+
+        <!-- Logo visível só no mobile -->
+        <a href="#" class="mobile-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <span class="logo-text">auto<span>tech</span></span>
+        </a>
+
+        <!-- Cabeçalho do card -->
+        <div class="card-header">
+          <h1>Bem-vindo!</h1>
+          <p>Faça login para acessar sua conta</p>
+        </div>
+
+        <!-- Banner de feedback (erro ou sucesso) -->
+        <div id="feedback" class="feedback-banner"></div>
+
+        <!-- Formulário de login -->
+        <form id="loginForm" novalidate>
+
+          <!-- Campo: E-mail -->
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <div class="input-wrapper">
+              <!-- Ícone de envelope -->
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input type="email" id="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" />
+            </div>
+            <span class="error-msg" id="emailErr">Informe um e-mail válido.</span>
+          </div>
+
+          <!-- Campo: Senha -->
+          <div class="form-group">
+            <label for="senha">Senha</label>
+            <div class="input-wrapper">
+              <!-- Ícone de cadeado -->
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" />
+              <!-- Botão de mostrar/ocultar senha -->
+              <button type="button" class="btn-toggle-pw" id="toggleSenha" aria-label="Mostrar senha">
+                <!-- Ícone de olho -->
+                <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="senhaErr">A senha é obrigatória.</span>
+          </div>
+
+          <!-- Linha: Lembrar de mim + Esqueceu a senha -->
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="lembrar" name="lembrar" />
+              Lembrar de mim
+            </label>
+            <a href="#" class="link">Esqueceu sua senha?</a>
+          </div>
+
+          <!-- Botão de envio -->
+          <button type="submit" class="btn-primary" id="btnEntrar">Entrar</button>
+
+        </form>
+
+        <!-- Rodapé do card -->
+        <div class="form-footer">
+          Ainda não tem uma conta?
+          <a href="cadastro-cliente.html" class="link">Cadastre-se</a>
+        </div>
+
+      </div>
+    </main>
+
+  </div><!-- /.split-layout -->
+
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  height: 100%;
+}
+
+/* LADO ESQUERDO */
+.left {
+  width: 50%;
+  background: url('carro.jpg') no-repeat center center/cover;
+  position: relative;
+  color: white;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.4);
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 24px;
+}
+
+.logo .bold {
+  font-weight: bold;
+}
+
+.logo .blue {
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+.logo p {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.text h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.text span {
+  color: #3b82f6;
+}
+
+.text p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* LADO DIREITO */
+.right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f6f8;
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.login-box h2 {
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 14px;
+}
+
+form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.options a {
+  text-decoration: none;
+  color: #3b82f6;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e4fd1;
+}

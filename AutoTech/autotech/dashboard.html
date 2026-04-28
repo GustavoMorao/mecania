@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTech – Dashboard</title>
+  <!-- CSS específico do dashboard -->
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="dash-header">
+
+    <!-- Logo -->
+    <a href="#" class="header-logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </div>
+      <span class="logo-text">auto<span>tech</span></span>
+    </a>
+
+    <!-- Ações: notificação + usuário -->
+    <div class="header-actions">
+
+      <!-- Botão de notificação com badge -->
+      <button class="notif-btn" id="notifBtn" aria-label="Notificações">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-badge" id="notifCount">2</span>
+      </button>
+
+      <!-- Usuário -->
+      <div class="user-info" id="userInfo">
+        <div class="user-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <span class="user-name" id="userName">Olá, João</span>
+        <!-- Seta dropdown -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+  <main class="dash-main">
+
+    <!-- Título da página -->
+    <div class="page-title">
+      <h1>Seu veículo na oficina</h1>
+      <p>Acompanhe o status do serviço em tempo real.</p>
+    </div>
+
+    <!-- Grid de cards -->
+    <div class="dash-grid">
+
+      <!-- ===== Card 1: Meu Veículo ===== -->
+      <div class="card card-vehicle">
+        <p class="card-title">Meu veículo</p>
+
+        <!-- Imagem ilustrativa do carro -->
+        <div class="vehicle-img-wrapper">
+          
+        </div>
+
+        <!-- Dados do veículo (preenchidos via JS) -->
+        <p class="vehicle-name" id="vehicleName">Chevrolet Onix 2020</p>
+        <p class="vehicle-plate" id="vehiclePlate">XYZ-1234</p>
+
+        <!-- Badge de orçamento -->
+        <span class="badge badge-green" id="vehicleBadge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Orçamento aprovado
+        </span>
+      </div>
+
+      <!-- ===== Card 2: Status do Serviço ===== -->
+      <div class="card card-status">
+        <p class="card-title">Status do serviço</p>
+
+        <!-- Barra de progresso com etapas -->
+        <div class="progress-steps" id="progressSteps">
+          <!-- Linha de progresso preenchida (largura definida via JS) -->
+          <div class="progress-line-fill" id="progressLine"></div>
+
+          <!-- Etapa 1: Recebido -->
+          <div class="step done" id="step0">
+            <div class="step-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l3 3v5h-8V8z"/>
+              </svg>
+            </div>
+            <span class="step-label">Recebido</span>
+            <span class="step-date" id="date0"></span>
+          </div>
+
+          <!-- Etapa 2: Em diagnóstico -->
+          <div class="step active" id="step1">
+            <div class="step-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <span class="step-label">Em diagnóstico</span>
+            <span class="step-date" id="date1"></span>
+          </div>
+
+          <!-- Etapa 3: Em manutenção -->
+          <div class="step" id="step2">
+            <div class="step-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <span class="step-label">Em manutenção</span>
+            <span class="step-date" id="date2">–</span>
+          </div>
+
+          <!-- Etapa 4: Pronto -->
+          <div class="step" id="step3">
+            <div class="step-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="step-label">Pronto</span>
+            <span class="step-date" id="date3">–</span>
+          </div>
+        </div>
+
+        <!-- Alerta de status atual -->
+        <div class="status-alert">
+          <div class="status-dot"></div>
+          <div class="status-alert-text">
+            <strong id="alertStatus">Em diagnóstico</strong>
+            <span id="alertDesc">Identificando problemas no veículo.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Card 3: Previsão de Conclusão ===== -->
+      <div class="card card-forecast">
+        <p class="card-title">Previsão de conclusão</p>
+        <div class="forecast-body">
+          <div class="forecast-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <p class="forecast-date" id="forecastDate">23/04/2026</p>
+          <p class="forecast-day" id="forecastDay">Quarta-feira</p>
+          <span class="badge badge-orange" id="forecastBadge" style="margin-top:14px">Amanhã</span>
+        </div>
+      </div>
+
+      <!-- ===== Card 4: Serviço em Andamento ===== -->
+      <div class="card card-service">
+        <p class="card-title">Serviço em andamento</p>
+        <div class="service-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <!-- Lista de serviços preenchida via JS -->
+        <ul class="service-list" id="serviceList">
+          <li>Troca da junta da tampa do motor</li>
+          <li>Troca de óleo e revisão do motor</li>
+        </ul>
+        <a href="#" class="link-detail">
+          Ver detalhes do serviço
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- ===== Card 5: Atualizações Recentes ===== -->
+      <div class="card card-updates">
+        <p class="card-title">Atualizações recentes</p>
+
+        <!-- Timeline preenchida via JS -->
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+    </div><!-- /.dash-grid -->
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

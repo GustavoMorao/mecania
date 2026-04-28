@@ -1,0 +1,484 @@
+/* ============================================
+   AUTOTECH - Estilos Globais
+   Compartilhado entre todas as páginas
+   ============================================ */
+
+/* --- Importação de fonte --- */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* --- Variáveis de cor e design --- */
+:root {
+  --blue-primary: #1E6BFF;
+  --blue-dark:    #1453CC;
+  --blue-light:   #EBF2FF;
+  --gray-100:     #F5F7FA;
+  --gray-200:     #E8ECF0;
+  --gray-400:     #9AA5B4;
+  --gray-600:     #627083;
+  --gray-900:     #1A2332;
+  --white:        #FFFFFF;
+  --green:        #22C55E;
+  --green-light:  #DCFCE7;
+  --orange:       #F97316;
+  --red-error:    #EF4444;
+  --red-light:    #FEE2E2;
+
+  --radius-sm:    6px;
+  --radius-md:    12px;
+  --radius-lg:    20px;
+  --shadow-card:  0 4px 24px rgba(30, 107, 255, 0.08);
+  --shadow-hover: 0 8px 40px rgba(30, 107, 255, 0.16);
+  --transition:   all 0.25s ease;
+
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+/* --- Reset básico --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--gray-100);
+  color: var(--gray-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* --- Layout dividido (login / cadastro / veículo) --- */
+.split-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Painel esquerdo com imagem */
+.panel-left {
+  flex: 0 0 42%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+}
+
+.panel-left img.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay escuro sobre a imagem */
+.panel-left .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 20, 40, 0.55) 0%,
+    rgba(10, 20, 40, 0.85) 100%
+  );
+}
+
+/* Conteúdo sobre a imagem */
+.panel-left .panel-content {
+  position: relative;
+  z-index: 1;
+  color: var(--white);
+}
+
+/* Logo no canto superior esquerdo */
+.logo {
+  position: absolute;
+  top: 32px;
+  left: 40px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--blue-primary);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.logo-text span { color: var(--blue-primary); }
+
+.logo-sub {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-top: 1px;
+}
+
+/* Texto institucional no rodapé do painel */
+.panel-tagline {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.panel-tagline em {
+  font-style: normal;
+  color: var(--blue-primary);
+}
+
+.panel-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 300px;
+}
+
+/* Lista de benefícios (cadastro / veículo) */
+.benefits-list {
+  list-style: none;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(30, 107, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue-primary);
+}
+
+.benefit-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.benefit-text span {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* --- Painel direito (formulários) --- */
+.panel-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--gray-100);
+}
+
+/* Card do formulário */
+.form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 44px 40px;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Cabeçalho do card */
+.card-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.card-header .card-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--blue-light);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--blue-primary);
+}
+
+.card-header h1 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.card-header p {
+  font-size: 0.88rem;
+  color: var(--gray-600);
+  margin-top: 4px;
+}
+
+/* --- Grupos de campo --- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 6px;
+}
+
+/* Wrapper com ícone + input */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--gray-400);
+  pointer-events: none;
+  display: flex;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--gray-900);
+  background: var(--white);
+  transition: var(--transition);
+  outline: none;
+}
+
+.input-wrapper input::placeholder { color: var(--gray-400); }
+
+.input-wrapper input:focus {
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3px rgba(30, 107, 255, 0.12);
+}
+
+/* Estado de erro no input */
+.input-wrapper input.error {
+  border-color: var(--red-error);
+}
+
+.input-wrapper input.error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Mensagem de erro */
+.error-msg {
+  font-size: 0.76rem;
+  color: var(--red-error);
+  margin-top: 4px;
+  display: none;
+}
+
+.error-msg.visible { display: block; }
+
+/* Botão de mostrar senha */
+.btn-toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-400);
+  padding: 4px;
+  display: flex;
+  transition: color 0.2s;
+}
+
+.btn-toggle-pw:hover { color: var(--blue-primary); }
+
+/* --- Linha de checkbox + link --- */
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--gray-600);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue-primary);
+  cursor: pointer;
+}
+
+/* --- Botão principal --- */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: var(--blue-primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 107, 255, 0.3);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+/* Estado de carregamento no botão */
+.btn-primary.loading { pointer-events: none; opacity: 0.8; }
+
+/* --- Links e rodapé do form --- */
+.link {
+  font-size: 0.83rem;
+  color: var(--blue-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.link:hover { color: var(--blue-dark); text-decoration: underline; }
+
+.form-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.83rem;
+  color: var(--gray-600);
+}
+
+/* --- Banner de feedback (sucesso / erro) --- */
+.feedback-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  display: none;
+}
+
+.feedback-banner.success {
+  background: var(--green-light);
+  color: #166534;
+  display: block;
+}
+
+.feedback-banner.error {
+  background: var(--red-light);
+  color: #991B1B;
+  display: block;
+}
+
+/* --- Hint abaixo de input --- */
+.input-hint {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+/* === RESPONSIVIDADE ===
+   Em telas pequenas, o painel esquerdo some
+   e o formulário ocupa toda a tela
+*/
+@media (max-width: 768px) {
+  .panel-left { display: none; }
+
+  .panel-right {
+    padding: 24px 16px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .form-card {
+    padding: 32px 24px;
+    box-shadow: none;
+    border-radius: var(--radius-md);
+  }
+
+  /* Logo no topo em mobile */
+  .mobile-logo {
+    display: flex !important;
+  }
+}
+
+/* Logo mobile (visível só em mobile) */
+.mobile-logo {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  text-decoration: none;
+}
+
+.mobile-logo .logo-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.mobile-logo .logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.mobile-logo .logo-text span { color: var(--blue-primary); }

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTech – Cadastro de Veículo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="split-layout">
+
+    <!-- ========== PAINEL ESQUERDO ========== -->
+    <aside class="panel-left">
+      <img class="bg" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80" alt="Carro na estrada" />
+      <div class="overlay"></div>
+
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">auto<span>tech</span></span>
+          <span class="logo-sub">O aplicativo do seu carro!</span>
+        </div>
+      </a>
+
+      <div class="panel-content">
+        <h2 class="panel-tagline">Seu carro<br><em>cadastrado</em><br>em segundos</h2>
+        <p class="panel-desc">Adicione seu veículo e acompanhe cada detalhe da manutenção.</p>
+
+        <ul class="benefits-list">
+          <li>
+            <div class="benefit-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <strong>Segurança</strong>
+              <span>Seus dados protegidos com tecnologia de ponta.</span>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <strong>Praticidade</strong>
+              <span>Acesse seus serviços e acompanhe tudo em um só lugar.</span>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <strong>Suporte</strong>
+              <span>Conte com o suporte da oficina sempre que precisar.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ========== PAINEL DIREITO ========== -->
+    <main class="panel-right">
+      <div class="form-card">
+
+        <!-- Logo mobile -->
+        <a href="index.html" class="mobile-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <span class="logo-text">auto<span>tech</span></span>
+        </a>
+
+        <!-- Cabeçalho do card -->
+        <div class="card-header">
+          <div class="card-icon">
+            <!-- Ícone de carro -->
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l3 3v5h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <h1>Cadastro do veículo</h1>
+          <p>Preencha os dados abaixo para cadastrar seu veículo</p>
+        </div>
+
+        <!-- Banner de feedback -->
+        <div id="feedback" class="feedback-banner"></div>
+
+        <!-- Formulário -->
+        <form id="veiculoForm" novalidate>
+
+          <!-- Placa -->
+          <div class="form-group">
+            <label for="placa">Placa</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <!-- Ícone de cadeado / identificação -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <!-- Placa em maiúsculas via JS -->
+              <input type="text" id="placa" name="placa" placeholder="Ex: ABC1D23" maxlength="8" style="text-transform:uppercase" />
+            </div>
+            <span class="input-hint">Formato Mercosul (ABC1D23) ou antigo (ABC1234)</span>
+            <span class="error-msg" id="placaErr">Informe uma placa válida.</span>
+          </div>
+
+          <!-- Marca -->
+          <div class="form-group">
+            <label for="marca">Marca</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+              </span>
+              <input type="text" id="marca" name="marca" placeholder="Digite a marca" />
+            </div>
+            <span class="error-msg" id="marcaErr">A marca é obrigatória.</span>
+          </div>
+
+          <!-- Modelo -->
+          <div class="form-group">
+            <label for="modelo">Modelo</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l3 3v5h-8V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              </span>
+              <input type="text" id="modelo" name="modelo" placeholder="Digite o modelo" />
+            </div>
+            <span class="error-msg" id="modeloErr">O modelo é obrigatório.</span>
+          </div>
+
+          <!-- Cor -->
+          <div class="form-group">
+            <label for="cor">Cor</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <!-- Ícone de gota (cor) -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </span>
+              <input type="text" id="cor" name="cor" placeholder="Digite a cor" />
+            </div>
+            <span class="error-msg" id="corErr">A cor é obrigatória.</span>
+          </div>
+
+          <!-- Ano -->
+          <div class="form-group">
+            <label for="ano">Ano</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </span>
+              <input type="number" id="ano" name="ano" placeholder="Ex: 2020" min="1960" max="2026" />
+            </div>
+            <span class="error-msg" id="anoErr">Informe um ano válido.</span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btnVeiculo">Cadastrar veículo</button>
+
+        </form>
+
+        <!-- Links de rodapé -->
+        <div class="form-footer">
+          Já tem uma conta?
+          <a href="index.html" class="link">Fazer login</a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="cadastro-veiculo.js"></script>
+</body>
+</html>
